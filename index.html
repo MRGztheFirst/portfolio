@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arthur Oliveira, desenvolvedor full-stack</title>
+  <meta name="description" content="Portfólio de Arthur Oliveira, desenvolvedor full-stack. Conheça a Digimon Database e o Gatos Corporativos.">
+  <meta name="theme-color" content="#c3cadb">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Arthur Oliveira, desenvolvedor full-stack">
+  <meta property="og:description" content="Uma enciclopédia de Digimon e uma empresa tocada por gatos.">
+  <link rel="icon" href="/assets/img/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/assets/tema.js"></script>
+  <link rel="stylesheet" href="/assets/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="marca" href="/" translate="no" aria-label="MRGz, início">MRGz</a>
+    <nav aria-label="Principal">
+      <a class="so-largo" href="#ferramentas">Ferramentas</a>
+      <a href="https://github.com/MRGztheFirst" translate="no">GitHub</a>
+    </nav>
+    <button class="tema" type="button" hidden>Tema escuro</button>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="cartaz abertura" aria-labelledby="nome">
+      <div class="papel">
+        <h1 class="titulo" id="nome" translate="no" aria-label="Arthur Oliveira">
+          <span class="linha l-arthur" aria-hidden="true"><span>Arthur</span></span>
+          <span class="linha l-oliveira" aria-hidden="true"><span>Oliveira</span></span>
+        </h1>
+        <div class="rodape-cartaz">
+          <p class="apresentacao">Sou desenvolvedor full-stack. Já publiquei uma enciclopédia de Digimon e uma empresa tocada por gatos.</p>
+          <a class="botao" href="#projetos">Ver os projetos</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="projetos" class="projetos">
+      <h2 class="oculto">Projetos</h2>
+
+      <article class="cartaz digimon" aria-labelledby="digimon-nome">
+        <div class="papel">
+          <div class="texto">
+            <h3 class="titulo" id="digimon-nome" translate="no" aria-label="Digimon Database">
+              <span class="linha l-digimon" aria-hidden="true"><span>Digimon</span></span>
+              <span class="linha l-database" aria-hidden="true"><span>Database</span></span>
+            </h3>
+            <p>Enciclopédia em português com mais de 1.400 Digimon. Você busca pelo nome, segue as linhas evolutivas e tenta adivinhar o Digimon do dia.</p>
+            <p class="feito">Feito com Next.js, React, TypeScript, Tailwind e Prisma.</p>
+            <div class="acoes">
+              <a class="botao" href="https://www.digimondb.com/">Abrir a Digimon Database</a>
+              <a class="codigo" href="https://github.com/MRGztheFirst/digimon-wiki">Código<span class="oculto"> da Digimon Database</span></a>
+            </div>
+          </div>
+          <div class="telas">
+            <img class="tela" src="/assets/img/digimon-desktop.webp" width="1440" height="900" alt="Página inicial da Digimon Database, com busca por nome, Tailmon em destaque e linhas evolutivas.">
+            <img class="celular" src="/assets/img/digimon-celular.webp" width="480" height="1039" loading="lazy" alt="A mesma página aberta no celular.">
+          </div>
+        </div>
+      </article>
+
+      <article class="cartaz gatos" aria-labelledby="gatos-nome">
+        <div class="papel">
+          <div class="texto">
+            <h3 class="titulo" id="gatos-nome" translate="no" aria-label="Gatos Corporativos">
+              <span class="linha l-gatos" aria-hidden="true"><span>Gatos</span></span>
+              <span class="linha l-corporativos" aria-hidden="true"><span>Corporativos</span></span>
+            </h3>
+            <p>O diretório de funcionários de uma empresa em que todo mundo é gato. As fotos vêm de uma API, e cada gato ganha nome, cargo e departamento sorteados.</p>
+            <p class="feito">Feito com Angular, TypeScript e SCSS.</p>
+            <div class="acoes">
+              <a class="botao" href="https://mrgzthefirst.github.io/Gatos-Corporativos/">Conhecer a equipe</a>
+              <a class="codigo" href="https://github.com/MRGztheFirst/Gatos-Corporativos">Código<span class="oculto"> do Gatos Corporativos</span></a>
+            </div>
+          </div>
+          <div class="telas">
+            <img class="tela" src="/assets/img/gatos-desktop.webp" width="1440" height="900" loading="lazy" alt="Página inicial do Gatos Corporativos, com o gato Chairman Meow como funcionário do mês.">
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="ferramentas" id="ferramentas" aria-labelledby="ferramentas-titulo">
+      <h2 id="ferramentas-titulo">Com o que eu trabalho</h2>
+      <dl>
+        <div><dt>Web</dt><dd>TypeScript, JavaScript, Angular, React, Next.js, SCSS</dd></div>
+        <div><dt>Backend</dt><dd>Java, Python, SQL</dd></div>
+        <div><dt>Celular</dt><dd>Flutter, Dart</dd></div>
+        <div><dt>Jogos</dt><dd>Godot</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="fim">
+    <p>O código dos dois projetos é aberto.</p>
+    <a href="https://github.com/MRGztheFirst" translate="no">github.com/MRGztheFirst</a>
+  </footer>
+</body>
+</html>

@@ -6,6 +6,13 @@
   <title>Arthur Oliveira, desenvolvedor full-stack</title>
   <meta name="description" content="Portfólio de Arthur Oliveira, desenvolvedor full-stack. Conheça a Digimon Database e o Gatos Corporativos.">
   <meta name="theme-color" content="#c3cadb">
+  <link rel="canonical" href="https://mrgz.arthuroliveira.workers.dev/">
+  <meta property="og:url" content="https://mrgz.arthuroliveira.workers.dev/">
+  <meta property="og:image" content="https://mrgz.arthuroliveira.workers.dev/assets/img/previa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cartaz roxo com o nome Arthur Oliveira em letras grandes.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Arthur Oliveira, desenvolvedor full-stack">
@@ -22,8 +29,10 @@
   <header class="topo">
     <a class="marca" href="/" translate="no" aria-label="MRGz, início">MRGz</a>
     <nav aria-label="Principal">
+      <a class="so-largo" href="#projetos">Projetos</a>
+      <a class="so-largo" href="#experiencia">Experiência</a>
       <a class="so-largo" href="#ferramentas">Ferramentas</a>
-      <a href="https://github.com/MRGztheFirst" translate="no">GitHub</a>
+      <a href="#contato">Contato</a>
     </nav>
     <button class="tema" type="button" hidden>Tema escuro</button>
   </header>
@@ -87,20 +96,55 @@
       </article>
     </div>
 
+    <section class="cartaz trabalho" id="experiencia" aria-labelledby="trabalho-titulo">
+      <div class="papel">
+        <div class="texto">
+          <h2 class="titulo" id="trabalho-titulo" aria-label="Desde 2024">
+            <span class="linha l-desde" aria-hidden="true"><span>Desde</span></span>
+            <span class="linha l-2024" aria-hidden="true"><span>2024</span></span>
+          </h2>
+          <p>Trabalho na Hábil Software, em Pato Branco, no Paraná. Comecei com SQL e relatórios e hoje faço do banco de dados à interface.</p>
+          <p>Curso Análise e Desenvolvimento de Sistemas na UTFPR e falo inglês avançado.</p>
+        </div>
+        <ul class="produtos">
+          <li>
+            <h3 translate="no">ERP Hábil 10</h3>
+            <p>Cadastros, financeiro, emissor fiscal, dashboards e Central do Cliente, além de regras de NF-e e NFS-e.</p>
+            <p class="feito">Angular, Java e Spring</p>
+          </li>
+          <li>
+            <h3 translate="no">Limber Chef</h3>
+            <p>Ponto de venda para restaurantes. Fiz o modo que funciona local e online, a integração com o iFood e o fechamento de caixa cego.</p>
+            <p class="feito">TypeScript, Node.js e Go</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section class="ferramentas" id="ferramentas" aria-labelledby="ferramentas-titulo">
       <h2 id="ferramentas-titulo">Com o que eu trabalho</h2>
       <dl>
-        <div><dt>Web</dt><dd>TypeScript, JavaScript, Angular, React, Next.js, SCSS</dd></div>
-        <div><dt>Backend</dt><dd>Java, Python, SQL</dd></div>
-        <div><dt>Celular</dt><dd>Flutter, Dart</dd></div>
-        <div><dt>Jogos</dt><dd>Godot</dd></div>
+        <div><dt>Front-end</dt><dd>Angular, React, Next.js, TypeScript, SCSS, Tailwind CSS</dd></div>
+        <div><dt>Back-end</dt><dd>Java, Spring, Go, Node.js</dd></div>
+        <div><dt>Banco de dados</dt><dd>PostgreSQL, Firebird, SQLite</dd></div>
+        <div><dt>Relatórios</dt><dd>SQL, JasperReports, Report Builder</dd></div>
+        <div><dt>Celular e jogos</dt><dd>Flutter, Dart, Godot</dd></div>
       </dl>
     </section>
   </main>
 
-  <footer class="fim">
-    <p>O código dos dois projetos é aberto.</p>
-    <a href="https://github.com/MRGztheFirst" translate="no">github.com/MRGztheFirst</a>
+  <footer class="cartaz contato" id="contato">
+    <div class="papel">
+      <h2 class="titulo" aria-label="Vamos conversar">
+        <span class="linha l-vamos" aria-hidden="true"><span>Vamos</span></span>
+        <span class="linha l-conversar" aria-hidden="true"><span>Conversar</span></span>
+      </h2>
+      <div class="acoes">
+        <a class="botao" href="mailto:severoarthur881@gmail.com">Mandar e-mail</a>
+        <a class="codigo" href="https://www.linkedin.com/in/arthur-oliveira-3604303a5" translate="no">LinkedIn</a>
+        <a class="codigo" href="https://github.com/MRGztheFirst" translate="no">GitHub</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

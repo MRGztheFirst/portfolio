@@ -96,8 +96,10 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
-  overflow-x: clip;
+  padding-bottom: max(3rem, env(safe-area-inset-bottom));
+  overflow: clip;
   background:
     url("/assets/img/grao.webp"),
     url("/assets/img/concreto.webp") 0 0 / 52rem,
@@ -676,6 +678,29 @@ main,
   transform: rotate(21deg);
 }
 
+.mascote {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+button.mascote {
+  cursor: pointer;
+}
+
+.mascote:focus-visible {
+  outline-color: var(--muro-texto);
+}
+
+.mascote img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .gato,
 .patas {
   --lado: clamp(6.5rem, 13vw, 11rem);
@@ -683,7 +708,141 @@ main,
   left: 10%;
   width: var(--lado);
   height: auto;
+}
+
+.patas {
   pointer-events: none;
+}
+
+.rabo {
+  z-index: -1;
+  top: calc(100% - 1.25rem);
+  right: 16%;
+  width: clamp(3.25rem, 5vw, 4.25rem);
+}
+
+.rabo img {
+  transform-origin: 35% 0;
+}
+
+.soneca {
+  right: 0.6rem;
+  bottom: calc(100% - 0.1rem);
+  width: clamp(4.5rem, 6vw, 5rem);
+}
+
+.pata {
+  z-index: 1;
+  right: clamp(1.5rem, 4vw, 3.5rem);
+  bottom: -4.5rem;
+  width: clamp(2.5rem, 4vw, 3.25rem);
+}
+
+.rabo img,
+.pata img {
+  transition: transform 260ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.pata img {
+  transform: rotate(-7deg);
+}
+
+.achados {
+  position: fixed;
+  z-index: 5;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 50%;
+  padding: 0.85rem 1.25rem 0.75rem;
+  border: 0.35rem solid var(--recorte);
+  border-radius: 99rem;
+  background: var(--amarelo);
+  box-shadow: 0 1px 2px var(--contato), -0.1rem 0.4rem 0.8rem var(--sombra);
+  color: var(--tinta);
+  font: 900 1.25rem / 1 "Anybody", sans-serif;
+  font-stretch: 80%;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 1rem) rotate(2deg);
+  transition: opacity 160ms, transform 220ms cubic-bezier(0.2, 1.6, 0.4, 1), visibility 0s 220ms;
+}
+
+.achados.visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) rotate(-1.5deg);
+  transition-delay: 0s;
+}
+
+.premio {
+  width: min(100% - 2rem, 28rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 2rem 1.5rem;
+  border: 0;
+  background: var(--rosa);
+  color: var(--tinta);
+  text-align: center;
+  overscroll-behavior: contain;
+}
+
+.premio::backdrop {
+  background: rgb(26 22 48 / 0.75);
+}
+
+.premio h2 {
+  margin-top: 1.5rem;
+  font: 900 clamp(1.625rem, 1.3rem + 1.6vw, 2.25rem) / 1 "Anybody", sans-serif;
+  font-stretch: 75%;
+}
+
+.premio p {
+  margin: 0.75rem auto 1.5rem;
+  max-width: 28ch;
+}
+
+.premio .botao {
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adesivo {
+  display: grid;
+  justify-items: center;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 1.25rem 1.75rem 1rem;
+  border: 0.6rem solid var(--papel-claro);
+  border-radius: 2rem 2rem 3.5rem 2rem;
+  background: var(--violeta);
+  box-shadow: 0 1px 2px var(--contato), -0.2rem 0.6rem 1rem var(--sombra);
+  color: var(--papel-claro);
+  transform: rotate(-5deg);
+}
+
+.adesivo img {
+  display: block;
+  width: 10rem;
+  height: auto;
+}
+
+.adesivo span {
+  margin-top: 0.5rem;
+  font: 900 3.25rem / 0.9 "Anybody", sans-serif;
+  font-stretch: 110%;
+}
+
+.com-adesivo .marca::after {
+  content: "";
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: 0.6rem;
+  border: 0.2rem solid var(--recorte);
+  border-radius: 0.7rem 0.7rem 1.1rem 0.7rem;
+  background: url("/assets/img/gato.svg") center 60% / 82% no-repeat var(--violeta);
+  box-shadow: 0 1px 2px var(--contato), -0.1rem 0.3rem 0.5rem var(--sombra);
+  transform: rotate(-6deg);
 }
 
 .gato {
@@ -820,7 +979,6 @@ main,
   --amasso: -40rem -19rem / 60rem;
   --texto: var(--papel-claro);
   --giro: -0.6deg;
-  margin-bottom: max(3rem, env(safe-area-inset-bottom));
 }
 
 .contato .acoes {
@@ -840,6 +998,14 @@ main,
 
   .adesivos li:hover {
     transform: translateY(-0.35rem) rotate(calc(var(--torto) * -2)) scale(1.06);
+  }
+
+  .rabo:hover img {
+    transform: rotate(-9deg);
+  }
+
+  .pata:hover img {
+    transform: translateY(0.5rem) rotate(-3deg);
   }
 
   .gatos:hover .gato {
@@ -980,6 +1146,23 @@ main,
     animation: riscar 500ms ease-out 1000ms backwards;
   }
 
+  .gato.reagindo img,
+  .soneca.reagindo img {
+    animation: pular 520ms cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
+  .rabo.reagindo img {
+    animation: abanar 700ms ease-in-out;
+  }
+
+  .pata.reagindo img {
+    animation: puxar 600ms ease-in-out;
+  }
+
+  .premio[open] .adesivo {
+    animation: colar-adesivo 320ms cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
   @supports (animation-timeline: view()) {
     .projetos .cartaz {
       animation: colar linear both;
@@ -997,6 +1180,8 @@ main,
   .cartaz,
   .abertura b,
   .adesivos li,
+  .achados,
+  .mascote img,
   .gato {
     transition: none;
   }
@@ -1011,6 +1196,50 @@ main,
   70% {
     opacity: 1;
     transform: translateY(var(--sobe)) scale(0.97) rotate(calc(var(--inclina) * var(--forca, 1)));
+  }
+}
+
+@keyframes pular {
+  25% {
+    transform: translateY(18%) scale(1.06, 0.88);
+  }
+
+  60% {
+    transform: translateY(-16%) scale(0.97, 1.05);
+  }
+}
+
+@keyframes abanar {
+  25%,
+  75% {
+    transform: rotate(16deg);
+  }
+
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes puxar {
+  30%,
+  75% {
+    transform: translateY(1.4rem) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-0.6rem) rotate(-10deg);
+  }
+}
+
+@keyframes colar-adesivo {
+  from {
+    opacity: 0;
+    transform: scale(1.7) rotate(9deg);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-6deg);
   }
 }
 

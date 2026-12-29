@@ -1134,16 +1134,16 @@ button.mascote {
 
 @media (prefers-reduced-motion: no-preference) {
   .abertura b {
-    animation: carimbar 260ms cubic-bezier(0.3, 0, 0.2, 1) backwards;
-    animation-delay: calc(var(--vez) * 55ms);
+    animation: carimbar 200ms cubic-bezier(0.3, 0, 0.2, 1) backwards;
+    animation-delay: calc(var(--vez) * 22ms);
   }
 
   .abertura .linha + .linha b {
-    animation-delay: calc(var(--vez) * 55ms + 330ms);
+    animation-delay: calc(var(--vez) * 22ms + 80ms);
   }
 
   .seta {
-    animation: riscar 500ms ease-out 1000ms backwards;
+    animation: riscar 400ms ease-out 400ms backwards;
   }
 
   .gato.reagindo img,

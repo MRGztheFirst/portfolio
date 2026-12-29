@@ -25,6 +25,10 @@
   --muro-texto: #1a1630;
   --muro-linha: #8b93ac;
   --sombra: rgb(26 22 48 / 0.35);
+  --contato: rgb(26 22 48 / 0.4);
+  --poste: transparent;
+  --luz: transparent;
+  --penumbra: transparent;
   --tinta: #1a1630;
   --papel-claro: #ffffff;
   --violeta: #6420d8;
@@ -35,6 +39,7 @@
   --rosa-verso: #ffdce8;
   --branco: #ffffff;
   --branco-verso: #dfe3ee;
+  --fita: rgb(250 240 205 / 0.72);
   --largura: 84rem;
 }
 
@@ -44,6 +49,10 @@
   --muro-texto: #f1eefb;
   --muro-linha: #5b5480;
   --sombra: rgb(0 0 0 / 0.6);
+  --contato: rgb(0 0 0 / 0.7);
+  --poste: rgb(255 196 110 / 0.24);
+  --luz: rgb(255 226 170 / 0.16);
+  --penumbra: rgb(10 6 30 / 0.13);
   --amarelo: #f2b51f;
   --rosa: #f27ea6;
   --branco: #dcd8ec;
@@ -57,6 +66,10 @@
     --muro-texto: #f1eefb;
     --muro-linha: #5b5480;
     --sombra: rgb(0 0 0 / 0.6);
+    --contato: rgb(0 0 0 / 0.7);
+    --poste: rgb(255 196 110 / 0.24);
+    --luz: rgb(255 226 170 / 0.16);
+    --penumbra: rgb(10 6 30 / 0.13);
     --amarelo: #f2b51f;
     --rosa: #f27ea6;
     --branco: #dcd8ec;
@@ -79,7 +92,11 @@ html {
 body {
   margin: 0;
   overflow-x: clip;
-  background: var(--muro);
+  background:
+    url("/assets/img/grao.webp"),
+    url("/assets/img/concreto.webp") 0 0 / 52rem,
+    radial-gradient(ellipse 80% 30rem at 50% 50%, var(--poste), transparent) 0 -8rem / 100% 60rem,
+    var(--muro);
   color: var(--muro-texto);
   font: 500 clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem) / 1.45 "Familjen Grotesk", system-ui, sans-serif;
 }
@@ -219,7 +236,7 @@ main,
   position: relative;
   color: var(--texto);
   transform: rotate(var(--giro));
-  filter: drop-shadow(0 0.6rem 0.8rem var(--sombra));
+  filter: drop-shadow(0 1px 1px var(--contato)) drop-shadow(-0.25rem 0.8rem 0.75rem var(--sombra));
   transition: --dobra 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -249,21 +266,135 @@ main,
   position: relative;
   padding: clamp(1.25rem, 3.2vw, 3rem);
   background: var(--cor);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--dobra)), calc(100% - var(--dobra)) 100%, 0 100%);
+  clip-path: polygon(
+    0.5px 1px,
+    4.3% 1.3px,
+    11.7% 0.1px,
+    20.2% 1.2px,
+    25.1% 1.4px,
+    31.1% 0.8px,
+    36.4% 2.1px,
+    42.3% 1.1px,
+    50.4% 2.5px,
+    55.8% 0.3px,
+    61.4% 2.2px,
+    69.1% 1.7px,
+    74.9% 0.7px,
+    80.5% 2.4px,
+    85.5% 0.6px,
+    94.1% 2.1px,
+    calc(100% - 1px) 0,
+    calc(100% - 0.0px) calc((100% - var(--dobra)) * 0.093),
+    calc(100% - 2.7px) calc((100% - var(--dobra)) * 0.201),
+    calc(100% - 0.3px) calc((100% - var(--dobra)) * 0.307),
+    calc(100% - 2.9px) calc((100% - var(--dobra)) * 0.389),
+    calc(100% - 2.7px) calc((100% - var(--dobra)) * 0.471),
+    calc(100% - 2.2px) calc((100% - var(--dobra)) * 0.618),
+    calc(100% - 2.8px) calc((100% - var(--dobra)) * 0.687),
+    calc(100% - 0.5px) calc((100% - var(--dobra)) * 0.818),
+    calc(100% - 2.8px) calc((100% - var(--dobra)) * 0.914),
+    100% calc(100% - var(--dobra)),
+    calc(100% - var(--dobra)) 100%,
+    calc((100% - var(--dobra)) * 0.957) calc(100% - 2.4px),
+    calc((100% - var(--dobra)) * 0.872) calc(100% - 0.8px),
+    calc((100% - var(--dobra)) * 0.817) calc(100% - 0.1px),
+    calc((100% - var(--dobra)) * 0.768) calc(100% - 2.5px),
+    calc((100% - var(--dobra)) * 0.682) calc(100% - 2.6px),
+    calc((100% - var(--dobra)) * 0.605) calc(100% - 2.0px),
+    calc((100% - var(--dobra)) * 0.581) calc(100% - 1.6px),
+    calc((100% - var(--dobra)) * 0.507) calc(100% - 1.5px),
+    calc((100% - var(--dobra)) * 0.452) calc(100% - 1.3px),
+    calc((100% - var(--dobra)) * 0.392) calc(100% - 3.0px),
+    calc((100% - var(--dobra)) * 0.310) calc(100% - 2.4px),
+    calc((100% - var(--dobra)) * 0.250) calc(100% - 0.7px),
+    calc((100% - var(--dobra)) * 0.169) calc(100% - 0.2px),
+    calc((100% - var(--dobra)) * 0.138) calc(100% - 0.3px),
+    calc((100% - var(--dobra)) * 0.057) calc(100% - 1.7px),
+    1px 100%,
+    1.1px 89.8%,
+    0.3px 79.3%,
+    0.5px 70.4%,
+    1.7px 62.5%,
+    0.3px 52.9%,
+    3.0px 41.6%,
+    1.7px 29.2%,
+    2.6px 20.9%,
+    1.5px 8.8%
+  );
 }
 
 .papel::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/assets/img/grao.webp");
-  mix-blend-mode: multiply;
-  opacity: 0.16;
+  background:
+    url("/assets/img/grao.webp"),
+    url("/assets/img/papel.webp") 0 0 / 52rem,
+    radial-gradient(ellipse 85% 100% at 50% 0%, var(--luz), transparent 55%, var(--penumbra));
   pointer-events: none;
 }
 
 .papel > * {
   position: relative;
+}
+
+.digimon .papel,
+.contato .papel {
+  clip-path: polygon(
+    0.5px 1px,
+    6.4% 0.8px,
+    14.3% 1.7px,
+    20.4% 0.4px,
+    23.6% 2.9px,
+    32.0% 0.9px,
+    38.8% 1.1px,
+    45.3% 1.4px,
+    50.0% 0.7px,
+    54.7% 2.4px,
+    64.0% 0.8px,
+    69.8% 1.0px,
+    76.4% 1.3px,
+    79.3% 0.1px,
+    85.6% 1.7px,
+    92.9% 2.4px,
+    calc(100% - 1px) 0,
+    calc(100% - 1.0px) calc((100% - var(--dobra)) * 0.108),
+    calc(100% - 3.0px) calc((100% - var(--dobra)) * 0.200),
+    calc(100% - 2.3px) calc((100% - var(--dobra)) * 0.280),
+    calc(100% - 2.0px) calc((100% - var(--dobra)) * 0.400),
+    calc(100% - 0.7px) calc((100% - var(--dobra)) * 0.486),
+    calc(100% - 1.5px) calc((100% - var(--dobra)) * 0.607),
+    calc(100% - 1.4px) calc((100% - var(--dobra)) * 0.688),
+    calc(100% - 1.5px) calc((100% - var(--dobra)) * 0.801),
+    calc(100% - 0.4px) calc((100% - var(--dobra)) * 0.908),
+    100% calc(100% - var(--dobra)),
+    calc(100% - var(--dobra)) 100%,
+    calc((100% - var(--dobra)) * 0.950) calc(100% - 1.5px),
+    calc((100% - var(--dobra)) * 0.877) calc(100% - 0.6px),
+    calc((100% - var(--dobra)) * 0.823) calc(100% - 1.1px),
+    calc((100% - var(--dobra)) * 0.734) calc(100% - 1.7px),
+    calc((100% - var(--dobra)) * 0.683) calc(100% - 0.6px),
+    calc((100% - var(--dobra)) * 0.625) calc(100% - 2.8px),
+    calc((100% - var(--dobra)) * 0.558) calc(100% - 0.5px),
+    calc((100% - var(--dobra)) * 0.514) calc(100% - 2.5px),
+    calc((100% - var(--dobra)) * 0.447) calc(100% - 0.7px),
+    calc((100% - var(--dobra)) * 0.366) calc(100% - 0.7px),
+    calc((100% - var(--dobra)) * 0.305) calc(100% - 2.8px),
+    calc((100% - var(--dobra)) * 0.258) calc(100% - 1.7px),
+    calc((100% - var(--dobra)) * 0.184) calc(100% - 1.5px),
+    calc((100% - var(--dobra)) * 0.123) calc(100% - 2.2px),
+    calc((100% - var(--dobra)) * 0.043) calc(100% - 2.4px),
+    1px 100%,
+    2.3px 87.1%,
+    2.4px 79.9%,
+    1.8px 67.1%,
+    2.5px 62.9%,
+    2.7px 48.5%,
+    0.5px 39.2%,
+    1.4px 33.0%,
+    2.3px 19.8%,
+    0.6px 10.4%
+  );
 }
 
 .cartaz:focus-within {
@@ -310,6 +441,34 @@ main,
   --texto: var(--papel-claro);
   --giro: -0.6deg;
   z-index: 2;
+}
+
+.abertura .linha {
+  overflow: visible;
+}
+
+.abertura b {
+  display: inline-block;
+  font-weight: inherit;
+  transform: translateY(var(--sobe)) rotate(calc(var(--inclina) * var(--forca, 1)));
+  transition: transform 260ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.abertura b:nth-child(1) { --inclina: -1.6deg; --sobe: 0em; --vez: 0; }
+.abertura b:nth-child(2) { --inclina: 1.1deg; --sobe: -0.008em; --vez: 1; }
+.abertura b:nth-child(3) { --inclina: -0.7deg; --sobe: 0.006em; --vez: 2; }
+.abertura b:nth-child(4) { --inclina: 1.5deg; --sobe: -0.004em; --vez: 3; }
+.abertura b:nth-child(5) { --inclina: -1.2deg; --sobe: 0.008em; --vez: 4; }
+.abertura b:nth-child(6) { --inclina: 0.8deg; --sobe: -0.006em; --vez: 5; }
+.abertura b:nth-child(7) { --inclina: 1.4deg; --sobe: 0.004em; --vez: 6; }
+.abertura b:nth-child(8) { --inclina: -1deg; --sobe: -0.008em; --vez: 7; }
+
+.abertura .l-oliveira b:nth-child(odd) {
+  --inclina: 0.9deg;
+}
+
+.seta {
+  display: none;
 }
 
 .rodape-cartaz {
@@ -478,6 +637,52 @@ main,
   padding-bottom: 0;
 }
 
+.telas::before,
+.telas::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -0.9rem;
+  width: clamp(4rem, 9vw, 7.5rem);
+  height: clamp(1.4rem, 2.4vw, 2rem);
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.35), transparent 12% 88%, rgb(255 255 255 / 0.35)),
+    var(--fita);
+  box-shadow: 0 1px 3px rgb(26 22 48 / 0.3);
+  clip-path: polygon(0 0, 2% 15%, 0 30%, 2% 45%, 0 60%, 2% 78%, 0 100%, 100% 100%, 98% 82%, 100% 65%, 98% 50%, 100% 32%, 98% 16%, 100% 0);
+}
+
+.telas::before {
+  left: -1rem;
+  transform: rotate(-24deg);
+}
+
+.telas::after {
+  right: -1rem;
+  transform: rotate(21deg);
+}
+
+.gato,
+.patas {
+  --lado: clamp(6.5rem, 13vw, 11rem);
+  position: absolute;
+  left: 10%;
+  width: var(--lado);
+  height: auto;
+  pointer-events: none;
+}
+
+.gato {
+  z-index: -1;
+  top: calc(var(--lado) * -0.56);
+  transition: transform 320ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.patas {
+  z-index: 1;
+  top: -0.3rem;
+}
+
 .celular {
   position: absolute;
   right: 16%;
@@ -526,6 +731,14 @@ main,
 }
 
 @media (hover: hover) {
+  .abertura b:hover {
+    transform: translateY(-0.03em) rotate(calc(var(--inclina) * -3));
+  }
+
+  .gatos:hover .gato {
+    transform: translateY(-9%);
+  }
+
   .cartaz:hover {
     --dobra: clamp(3rem, 8vw, 7rem);
   }
@@ -538,6 +751,14 @@ main,
 }
 
 @media (max-width: 39.99rem) {
+  .abertura {
+    --forca: 0.55;
+  }
+
+  .gatos .papel {
+    padding-top: 2.5rem;
+  }
+
   .gatos .telas {
     padding-bottom: 2rem;
   }
@@ -559,6 +780,18 @@ main,
 }
 
 @media (min-width: 62rem) {
+  .seta {
+    display: block;
+    width: 13rem;
+    height: auto;
+    margin: 0 -1.5rem 0 auto;
+  }
+
+  .gato,
+  .patas {
+    left: 47%;
+  }
+
   .digimon .papel {
     grid-template-columns: 5fr 7fr;
   }
@@ -600,12 +833,17 @@ main,
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .abertura .linha > span {
-    animation: subir 450ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  .abertura b {
+    animation: carimbar 260ms cubic-bezier(0.3, 0, 0.2, 1) backwards;
+    animation-delay: calc(var(--vez) * 55ms);
   }
 
-  .abertura .linha + .linha > span {
-    animation-delay: 50ms;
+  .abertura .linha + .linha b {
+    animation-delay: calc(var(--vez) * 55ms + 330ms);
+  }
+
+  .seta {
+    animation: riscar 500ms ease-out 1000ms backwards;
   }
 
   @supports (animation-timeline: view()) {
@@ -622,14 +860,32 @@ main,
     scroll-behavior: auto;
   }
 
-  .cartaz {
+  .cartaz,
+  .abertura b,
+  .gato {
     transition: none;
   }
 }
 
-@keyframes subir {
+@keyframes carimbar {
   from {
-    transform: translateY(100%);
+    opacity: 0;
+    transform: scale(1.5) rotate(calc(var(--inclina) * 5));
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(var(--sobe)) scale(0.97) rotate(calc(var(--inclina) * var(--forca, 1)));
+  }
+}
+
+@keyframes riscar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 

@@ -19,6 +19,12 @@
   initial-value: 0px;
 }
 
+@property --ponta {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 :root {
   color-scheme: light;
   --muro: #c3cadb;
@@ -917,30 +923,60 @@ button.mascote {
   --fundo: var(--violeta);
   --letra: var(--papel-claro);
   --torto: -2deg;
+  --borda: 0.3rem;
+  --raio: 0.7rem;
+  --canto: 0.7rem;
+  --solta: 0.9em;
   padding: 0.7rem 1rem 0.65rem;
-  border: 0.3rem solid var(--recorte);
-  border-radius: 0.7rem;
-  background: var(--fundo);
+  border: var(--borda) solid transparent;
+  border-radius: var(--raio) var(--raio) var(--canto) var(--raio);
   box-shadow: 0 1px 2px var(--contato), -0.1rem 0.3rem 0.5rem var(--sombra);
   color: var(--letra);
   font: 900 clamp(1.125rem, 1rem + 0.6vw, 1.5rem) / 1 "Anybody", sans-serif;
   font-stretch: 80%;
   transform: rotate(var(--torto));
-  transition: transform 220ms cubic-bezier(0.2, 1.6, 0.4, 1);
+  transition: transform 220ms cubic-bezier(0.2, 1.6, 0.4, 1), --ponta 180ms ease-out;
+}
+
+.adesivos li::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--borda) * -1);
+  border: var(--borda) solid var(--recorte);
+  border-radius: inherit;
+  background: var(--fundo);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--ponta)), calc(100% - var(--ponta)) 100%, 0 100%);
+}
+
+.adesivos li::after {
+  content: "";
+  position: absolute;
+  right: calc(var(--borda) * -1);
+  bottom: calc(var(--borda) * -1);
+  width: var(--ponta);
+  height: var(--ponta);
+  border-top-left-radius: var(--canto);
+  background: linear-gradient(135deg, var(--recorte) 15%, color-mix(in srgb, var(--recorte), var(--tinta) 38%) 50%);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  pointer-events: none;
 }
 
 .adesivos li:nth-child(4n + 2) {
   --fundo: var(--amarelo);
   --letra: var(--tinta);
   --torto: 1.6deg;
-  border-radius: 99rem;
+  --raio: 99rem;
+  --canto: 99rem;
+  --solta: 1.28em;
   font-stretch: 100%;
 }
 
 .adesivos li:nth-child(4n + 3) {
   --fundo: var(--tinta);
   --torto: -0.8deg;
-  border-radius: 0.2rem;
+  --raio: 0.2rem;
+  --canto: 0.2rem;
   font-stretch: 65%;
 }
 
@@ -948,7 +984,8 @@ button.mascote {
   --fundo: var(--rosa);
   --letra: var(--tinta);
   --torto: 2.4deg;
-  border-radius: 0.7rem 0.7rem 1.6rem 0.7rem;
+  --canto: 1.6rem;
+  --solta: 1.15em;
 }
 
 .ferramentas dl > div:nth-child(even) li:nth-child(odd) {
@@ -997,6 +1034,7 @@ button.mascote {
   }
 
   .adesivos li:hover {
+    --ponta: var(--solta);
     transform: translateY(-0.35rem) rotate(calc(var(--torto) * -2)) scale(1.06);
   }
 
@@ -1067,7 +1105,7 @@ button.mascote {
 
   .adesivos li {
     padding: 0.85rem 1rem 0.75rem;
-    border-width: 0.4rem;
+    --borda: 0.4rem;
     font-size: clamp(1.4rem, 1.9vw, 1.7rem);
   }
 

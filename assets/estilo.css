@@ -755,7 +755,7 @@ button.mascote {
 
 .achados {
   position: fixed;
-  z-index: 5;
+  z-index: 999;
   bottom: max(1.25rem, env(safe-area-inset-bottom));
   left: 50%;
   padding: 0.85rem 1.25rem 0.75rem;
@@ -871,7 +871,7 @@ button.mascote {
 }
 
 .ferramentas {
-  padding-block: clamp(5rem, 11vw, 9rem) clamp(3rem, 7vw, 6rem);
+  padding-block: clamp(5rem, 11vw, 9rem) clamp(1.5rem, 3vw, 2.5rem);
   scroll-margin-top: 0;
 }
 
@@ -935,7 +935,47 @@ button.mascote {
   font: 900 clamp(1.125rem, 1rem + 0.6vw, 1.5rem) / 1 "Anybody", sans-serif;
   font-stretch: 80%;
   transform: rotate(var(--torto));
-  transition: transform 220ms cubic-bezier(0.2, 1.6, 0.4, 1), --ponta 180ms ease-out;
+  transition: transform 220ms cubic-bezier(0.2, 1.6, 0.4, 1), translate 320ms cubic-bezier(0.2, 0.8, 0.2, 1), --ponta 180ms ease-out;
+}
+
+.arrastavel .adesivos li {
+  cursor: grab;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.adesivos li.pegando {
+  --ponta: var(--solta);
+  cursor: grabbing;
+  box-shadow: 0 1px 2px var(--contato), -0.5rem 1.2rem 1.4rem var(--sombra);
+  transform: rotate(0deg) scale(1.14);
+  transition: transform 160ms ease-out, --ponta 180ms ease-out;
+}
+
+.pegar {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-stretch: inherit;
+  cursor: inherit;
+}
+
+.arrumar {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  border: 0;
+  background: var(--muro-texto);
+  color: var(--muro);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  visibility: hidden;
+}
+
+.arrumar.visivel {
+  visibility: visible;
 }
 
 .adesivos li::before {
@@ -1033,7 +1073,7 @@ button.mascote {
     transform: translateY(-0.03em) rotate(calc(var(--inclina) * -3));
   }
 
-  .adesivos li:hover {
+  .adesivos li:not(.pegando):hover {
     --ponta: var(--solta);
     transform: translateY(-0.35rem) rotate(calc(var(--torto) * -2)) scale(1.06);
   }

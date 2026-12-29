@@ -236,8 +236,9 @@ main,
   position: relative;
   color: var(--texto);
   transform: rotate(var(--giro));
-  filter: drop-shadow(0 1px 1px var(--contato)) drop-shadow(-0.25rem 0.8rem 0.75rem var(--sombra));
-  transition: --dobra 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  background: linear-gradient(var(--sombra), var(--sombra)) no-repeat 0 100% / calc(100% - 0.35rem) calc(100% - 0.35rem);
+  box-shadow: 0 1px 2px var(--contato), -0.25rem 0.8rem 1.5rem var(--sombra);
+  transition: --dobra 180ms steps(4);
 }
 
 .cartaz::before {
@@ -780,8 +781,17 @@ main,
 }
 
 @media (min-width: 62rem) {
+  .rodape-cartaz {
+    flex-wrap: nowrap;
+  }
+
+  .rodape-cartaz .botao {
+    flex: none;
+  }
+
   .seta {
     display: block;
+    flex: none;
     width: 13rem;
     height: auto;
     margin: 0 -1.5rem 0 auto;

@@ -1,7 +1,9 @@
 (() => {
-  const raiz = document.documentElement
   const aviso = document.querySelector('.achados')
   const premio = document.querySelector('.premio')
+  const placar = document.querySelector('.placar')
+  const marca = document.querySelector('.marca')
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)')
   const lugares = [...document.querySelectorAll('.mascote')]
   const nomes = lugares.map((lugar) => lugar.dataset.gato)
   const ler = () => {
@@ -16,6 +18,49 @@
   const achados = new Set(ler())
   const completo = () => achados.size === nomes.length
   let relogio
+
+  const marcar = () => {
+    placar.classList.toggle('visivel', achados.size > 0 && !completo())
+    ;[...placar.children].forEach((rosto, indice) => rosto.classList.toggle('achado', indice < achados.size))
+  }
+
+  const conquistar = () => {
+    if (marca.querySelector('.conquista')) return
+    const conquista = document.createElement('span')
+    conquista.className = 'conquista'
+    conquista.append(premio.querySelector('.rosto').cloneNode(true))
+    for (const imagem of conquista.querySelectorAll('img')) imagem.loading = 'eager'
+    marca.append(conquista)
+    return conquista
+  }
+
+  const voar = (origem) => {
+    const conquista = conquistar()
+    if (!conquista || calmo.matches) return
+    const destino = conquista.getBoundingClientRect()
+    const adesivo = premio.querySelector('.adesivo').cloneNode(true)
+    const deX = origem.left + origem.width / 2
+    const deY = origem.top + origem.height / 2
+    const ateX = destino.left + destino.width / 2
+    const ateY = destino.top + scrollY + destino.height / 2
+    const escala = destino.width / origem.width
+    adesivo.classList.add('voando')
+    adesivo.setAttribute('aria-hidden', 'true')
+    conquista.classList.add('esperando')
+    document.body.append(adesivo)
+    const ponto = (x, y, tamanho, giro) => `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${tamanho}) rotate(${giro}deg)`
+    const voo = adesivo.animate([
+      { transform: ponto(deX, deY, 1, -5) },
+      { transform: ponto(deX + (ateX - deX) * 0.25, deY + 30, 0.9, 14), offset: 0.3 },
+      { transform: ponto(ateX, ateY, escala, -6) }
+    ], { duration: 950, easing: 'cubic-bezier(0.5, 0, 0.3, 1)', fill: 'both' })
+    const pousar = () => {
+      adesivo.remove()
+      conquista.classList.remove('esperando')
+      conquista.classList.add('pousou')
+    }
+    voo.finished.then(pousar, pousar)
+  }
 
   const avisar = (texto) => {
     aviso.textContent = texto
@@ -43,6 +88,7 @@
     if (novo) {
       achados.add(nome)
       guardar(achados)
+      marcar()
     }
     if (novo && completo()) {
       aviso.classList.remove('visivel')
@@ -64,10 +110,25 @@
     lugar.replaceWith(botao)
   }
 
-  premio.querySelector('button').addEventListener('click', () => premio.close())
+  for (const _ of nomes) {
+    const rosto = document.createElement('img')
+    rosto.src = '/assets/img/gato.svg'
+    rosto.alt = ''
+    placar.append(rosto)
+  }
+
+  let origem
+  premio.querySelector('button').addEventListener('click', () => {
+    origem = premio.querySelector('.adesivo').getBoundingClientRect()
+    premio.close()
+  })
+  premio.addEventListener('cancel', () => {
+    origem = premio.querySelector('.adesivo').getBoundingClientRect()
+  })
   premio.addEventListener('close', () => {
-    raiz.classList.add('com-adesivo')
+    voar(origem)
     scrollTo({ top: 0 })
   })
-  if (completo()) raiz.classList.add('com-adesivo')
+  marcar()
+  if (completo()) conquistar()
 })()

@@ -43,6 +43,8 @@
   --amarelo-verso: #fff0c4;
   --rosa: #ff8fb5;
   --rosa-verso: #ffdce8;
+  --verde: #006745;
+  --verde-verso: #cdeeb0;
   --branco: #ffffff;
   --branco-verso: #dfe3ee;
   --fita: rgb(250 240 205 / 0.72);
@@ -63,6 +65,7 @@
   --penumbra: rgb(10 6 30 / 0.13);
   --amarelo: #f2b51f;
   --rosa: #f27ea6;
+  --verde: #005c3e;
   --branco: #dcd8ec;
   --branco-verso: #b9b3d3;
   --carimbo: #c9b2f7;
@@ -82,6 +85,7 @@
     --penumbra: rgb(10 6 30 / 0.13);
     --amarelo: #f2b51f;
     --rosa: #f27ea6;
+    --verde: #005c3e;
     --branco: #dcd8ec;
     --branco-verso: #b9b3d3;
     --carimbo: #c9b2f7;
@@ -448,6 +452,8 @@ main,
 .l-database { --em: 3; --estica: 54.8%; }
 .l-gatos { --em: 2.6; --estica: 73.2%; }
 .l-corporativos { --em: 4.6; --estica: 55%; }
+.l-zum { --em: 2.4; --estica: 87.8%; }
+.l-soda { --em: 2.4; --estica: 81.1%; }
 .l-desde { --em: 2.4; --estica: 71.8%; }
 .l-2024 { --em: 2.4; --estica: 86.4%; }
 .l-vamos { --em: 2.7; --estica: 67.0%; }
@@ -529,7 +535,8 @@ main,
   outline-offset: -7px;
 }
 
-.abertura .botao {
+.abertura .botao,
+.zum .botao {
   background: var(--amarelo);
   color: var(--tinta);
 }
@@ -567,6 +574,16 @@ main,
   --verso: var(--rosa-verso);
   --tras: var(--violeta);
   --giro: -0.8deg;
+}
+
+.zum {
+  --amasso: -47rem -8rem / 58rem;
+  --vinco: linear-gradient(90.6deg, transparent calc(71% - 0.6rem), rgb(0 0 0 / 0.12) calc(71% - 1px), rgb(255 255 255 / 0.16) 71%, transparent calc(71% + 1.2rem));
+  --cor: var(--verde);
+  --verso: var(--verde-verso);
+  --tras: var(--amarelo);
+  --texto: var(--papel-claro);
+  --giro: 0.6deg;
 }
 
 .texto {
@@ -1286,7 +1303,8 @@ button.mascote {
     left: 47%;
   }
 
-  .digimon .papel {
+  .digimon .papel,
+  .zum .papel {
     grid-template-columns: 5fr 7fr;
   }
 

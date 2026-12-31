@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arthur Oliveira, interactive and 3D web developer</title>
+  <meta name="description" content="Portfolio of Arthur Oliveira, a full-stack developer from Brazil focused on interactive websites, animation and 3D. Open to front-end projects.">
+  <meta name="theme-color" content="#c3cadb">
+  <link rel="canonical" href="https://mrgz.arthuroliveira.workers.dev/en/">
+  <link rel="alternate" hreflang="pt-BR" href="https://mrgz.arthuroliveira.workers.dev/">
+  <link rel="alternate" hreflang="en" href="https://mrgz.arthuroliveira.workers.dev/en/">
+  <link rel="alternate" hreflang="x-default" href="https://mrgz.arthuroliveira.workers.dev/en/">
+  <meta property="og:url" content="https://mrgz.arthuroliveira.workers.dev/en/">
+  <meta property="og:image" content="https://mrgz.arthuroliveira.workers.dev/assets/img/previa-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crumpled purple poster with the name Arthur Oliveira, a cat peeking over the top and stickers for Angular, React and Go.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:title" content="Arthur Oliveira, interactive and 3D web developer">
+  <meta property="og:description" content="A soda that doesn’t exist, a Digimon encyclopedia and a company run by cats.">
+  <link rel="icon" href="/assets/img/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/assets/tema.js"></script>
+  <script src="/assets/gatos.js" defer></script>
+  <script src="/assets/adesivos.js" defer></script>
+  <script src="/assets/video.js" defer></script>
+  <link rel="stylesheet" href="/assets/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Skip to content</a>
+
+  <header class="topo">
+    <a class="marca" href="/en/" translate="no" aria-label="MRGz, home">MRGz</a>
+    <nav aria-label="Main">
+      <a class="so-largo" href="#projects">Projects</a>
+      <a class="so-largo" href="#experience">Experience</a>
+      <a class="so-largo" href="#tools">Tools</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="idioma" href="/" hreflang="pt-BR" lang="pt-BR">PT<span class="oculto">, versão em português</span></a>
+    <button class="tema" type="button" hidden>Dark theme</button>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="cartaz abertura" aria-labelledby="nome">
+      <div class="papel">
+        <h1 class="titulo" id="nome" translate="no" aria-label="Arthur Oliveira">
+          <span class="linha l-arthur" aria-hidden="true"><span><b>A</b><b>r</b><b>t</b><b>h</b><b>u</b><b>r</b></span></span>
+          <span class="linha l-oliveira" aria-hidden="true"><span><b>O</b><b>l</b><b>i</b><b>v</b><b>e</b><b>i</b><b>r</b><b>a</b></span></span>
+        </h1>
+        <div class="rodape-cartaz">
+          <div class="quem">
+            <p class="apresentacao">I’m a full-stack developer focused on interactive websites, animation and 3D. Since 2024, I’ve also worked on ERP and point-of-sale systems.</p>
+            <a class="aberto" href="#contact">Open to front-end projects</a>
+          </div>
+          <img class="seta" src="/assets/img/seta.svg" width="260" height="90" alt="">
+          <a class="botao" href="#projects">See the projects</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="projects" class="projetos">
+      <h2 class="oculto">Projects</h2>
+
+      <article class="cartaz zum" aria-labelledby="zum-nome">
+        <div class="papel">
+          <div class="texto">
+            <h3 class="titulo" id="zum-nome" translate="no" aria-label="ZUM! Soda">
+              <span class="linha l-zum" aria-hidden="true"><span>Zum!</span></span>
+              <span class="linha l-soda" aria-hidden="true"><span>Soda</span></span>
+            </h3>
+            <p>The website of a soda brand that doesn’t exist. The can is in 3D and changes flavor as you scroll. At the end, you can mix two fruits and create your own.</p>
+            <p class="feito">Built with TypeScript, Three.js, GSAP and Vite.</p>
+            <div class="acoes">
+              <a class="botao" href="https://mrgzthefirst.github.io/zum-soda/" target="_blank" rel="noopener">Try a flavor<span class="oculto"> (opens in a new tab)</span></a>
+              <a class="codigo" href="https://github.com/MRGztheFirst/zum-soda" target="_blank" rel="noopener">Code<span class="oculto"> for ZUM! Soda</span><span class="oculto"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+          <div class="telas">
+            <video class="tela" data-video="/assets/video/zum" poster="/assets/img/zum-desktop.webp" width="1440" height="900" preload="none" muted loop playsinline aria-label="ZUM! Soda home page. The smiling can spins, opens and changes flavor, from grapefruit to lime and orange."></video>
+            <img class="celular" src="/assets/img/zum-celular.webp" width="480" height="1039" loading="lazy" alt="The same page on a phone, with the green lime can.">
+            <button class="codigo pausa" type="button" hidden>Pause video</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="cartaz digimon" aria-labelledby="digimon-nome">
+        <div class="papel">
+          <div class="texto">
+            <h3 class="titulo" id="digimon-nome" translate="no" aria-label="Digimon Database">
+              <span class="linha l-digimon" aria-hidden="true"><span>Digimon</span></span>
+              <span class="linha l-database" aria-hidden="true"><span>Database</span></span>
+            </h3>
+            <p>An encyclopedia in Portuguese with more than 1,400 Digimon. You can search by name, follow evolution lines and try to guess the Digimon of the day.</p>
+            <p class="feito">Built with Next.js, React, TypeScript, Tailwind and Prisma.</p>
+            <div class="acoes">
+              <a class="botao" href="https://www.digimondb.com/" target="_blank" rel="noopener">Open Digimon Database<span class="oculto"> (opens in a new tab)</span></a>
+              <a class="codigo" href="https://github.com/MRGztheFirst/digimon-wiki" target="_blank" rel="noopener">Code<span class="oculto"> for Digimon Database</span><span class="oculto"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+          <div class="telas">
+            <img class="tela" src="/assets/img/digimon-desktop.webp" width="1440" height="900" loading="lazy" alt="Digimon Database home page, with search by name, Tailmon featured and evolution lines.">
+            <img class="celular" src="/assets/img/digimon-celular.webp" width="480" height="1039" loading="lazy" alt="The same page open on a phone.">
+          </div>
+        </div>
+      </article>
+
+      <article class="cartaz gatos" aria-labelledby="gatos-nome">
+        <span class="mascote gato" data-gato="Gato espiando" data-nome="Peeking cat"><img src="/assets/img/gato.svg" width="220" height="170" alt=""></span>
+        <img class="patas" src="/assets/img/patas.svg" width="220" height="48" alt="">
+        <div class="papel">
+          <div class="texto">
+            <h3 class="titulo" id="gatos-nome" translate="no" aria-label="Gatos Corporativos">
+              <span class="linha l-gatos" aria-hidden="true"><span>Gatos</span></span>
+              <span class="linha l-corporativos" aria-hidden="true"><span>Corporativos</span></span>
+            </h3>
+            <p>The staff directory of a company where everyone is a cat. The photos come from an API, and each cat gets a random name, role and department.</p>
+            <p class="feito">Built with Angular, TypeScript and SCSS.</p>
+            <div class="acoes">
+              <a class="botao" href="https://mrgzthefirst.github.io/Gatos-Corporativos/" target="_blank" rel="noopener">Meet the team<span class="oculto"> (opens in a new tab)</span></a>
+              <a class="codigo" href="https://github.com/MRGztheFirst/Gatos-Corporativos" target="_blank" rel="noopener">Code<span class="oculto"> for Gatos Corporativos</span><span class="oculto"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+          <div class="telas">
+            <img class="tela" src="/assets/img/gatos-desktop.webp" width="1440" height="900" loading="lazy" alt="Gatos Corporativos home page, with Chairman Meow the cat as employee of the month.">
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="cartaz trabalho" id="experience" aria-labelledby="trabalho-titulo">
+      <span class="mascote rabo" data-gato="Rabo de gato" data-nome="Cat tail"><img src="/assets/img/rabo.svg" width="110" height="180" loading="lazy" alt=""></span>
+      <div class="papel">
+        <div class="texto">
+          <h2 class="titulo" id="trabalho-titulo" aria-label="Since 2024">
+            <span class="linha l-since" aria-hidden="true"><span>Since</span></span>
+            <span class="linha l-2024" aria-hidden="true"><span>2024</span></span>
+          </h2>
+          <p>I work at Hábil Software in Pato Branco, Brazil. I started with SQL and reports, and today I work on everything from the database to the interface.</p>
+          <p>I’m studying Systems Analysis and Development at UTFPR, a federal university in Brazil. My English is advanced.</p>
+        </div>
+        <ul class="produtos">
+          <li>
+            <h3 translate="no">ERP Hábil 10</h3>
+            <p>Customer and product records, finance, tax invoicing, dashboards and the customer portal, plus the rules for Brazilian electronic invoices.</p>
+            <p class="feito">Angular, Java and Spring</p>
+          </li>
+          <li>
+            <h3 translate="no">Limber Chef</h3>
+            <p>Point of sale for restaurants. I built the mode that runs both locally and online, the integration with the delivery app iFood, and blind cash counts at closing.</p>
+            <p class="feito">TypeScript, Node.js and Go</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ferramentas" id="tools" aria-labelledby="ferramentas-titulo">
+      <h2 id="ferramentas-titulo">What I work with</h2>
+      <dl>
+        <div>
+          <dt><span>Front-end</span></dt>
+          <dd>
+            <ul class="adesivos" translate="no">
+              <li>Angular</li>
+              <li>React</li>
+              <li>Next.js</li>
+              <li>TypeScript</li>
+              <li>Three.js</li>
+              <li>GSAP</li>
+              <li>SCSS</li>
+              <li>Tailwind CSS</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt><span>Back-end</span></dt>
+          <dd>
+            <ul class="adesivos" translate="no">
+              <li>Java</li>
+              <li>Spring</li>
+              <li>Go</li>
+              <li>Node.js</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt><span>Databases</span></dt>
+          <dd>
+            <ul class="adesivos" translate="no">
+              <li>PostgreSQL</li>
+              <li>Firebird</li>
+              <li>SQLite</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt><span>Reports</span></dt>
+          <dd>
+            <ul class="adesivos" translate="no">
+              <li>SQL</li>
+              <li>JasperReports <span class="mascote soneca" data-gato="Gato dormindo" data-nome="Sleeping cat"><img src="/assets/img/dormindo.svg" width="230" height="116" loading="lazy" alt=""></span></li>
+              <li>Report Builder</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt><span>Mobile and games</span></dt>
+          <dd>
+            <ul class="adesivos" translate="no">
+              <li>Flutter</li>
+              <li>Dart</li>
+              <li>Godot</li>
+            </ul>
+          </dd>
+        </div>
+      </dl>
+      <button class="botao arrumar" type="button">Tidy stickers</button>
+      <p class="oculto" id="ajuda-adesivos">Arrow keys switch stickers. Enter picks one up, arrows move it, Enter sticks it down and Esc puts it back.</p>
+      <p class="oculto" id="aviso-adesivos" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="cartaz contato" id="contact">
+    <span class="mascote pata" data-gato="Pata de gato" data-nome="Cat paw"><img src="/assets/img/pata.svg" width="90" height="200" loading="lazy" alt=""></span>
+    <div class="papel">
+      <h2 class="titulo" aria-label="Let’s talk">
+        <span class="linha l-lets" aria-hidden="true"><span>Let’s</span></span>
+        <span class="linha l-talk" aria-hidden="true"><span>Talk</span></span>
+      </h2>
+      <div class="acoes">
+        <a class="botao" href="mailto:severoarthur881@gmail.com">Send an email</a>
+        <a class="codigo" href="https://www.linkedin.com/in/arthur-oliveira-3604303a5" target="_blank" rel="noopener" translate="no">LinkedIn<span class="oculto"> (opens in a new tab)</span></a>
+        <a class="codigo" href="https://github.com/MRGztheFirst" target="_blank" rel="noopener" translate="no">GitHub<span class="oculto"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <p class="achados" role="status"></p>
+  <div class="placar" aria-hidden="true"></div>
+
+  <dialog class="premio" aria-labelledby="premio-titulo">
+    <div class="adesivo" translate="no"><span class="rosto"><img src="/assets/img/gato.svg" width="220" height="170" loading="lazy" alt=""><img src="/assets/img/gato-feliz.svg" width="220" height="170" loading="lazy" alt=""></span><span class="nome">MRGz</span></div>
+    <h2 id="premio-titulo">You found all four!</h2>
+    <p>The MRGz sticker is yours. It stays up at the top of the site.</p>
+    <button class="botao" type="button">Stick it on the wall</button>
+  </dialog>
+</body>
+</html>

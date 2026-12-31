@@ -15,6 +15,17 @@
   const guardar = (achados) => {
     try { localStorage.setItem('gatos', JSON.stringify([...achados])) } catch {}
   }
+  const textos = document.documentElement.lang === 'en'
+    ? {
+        todos: 'Meow! All four are already yours',
+        novo: (quantos, total) => `Meow! Cat ${quantos} of ${total}`,
+        repetido: (quantos, total) => `You already found this one, ${quantos} of ${total}`
+      }
+    : {
+        todos: 'Miau! Os quatro já são seus',
+        novo: (quantos, total) => `Miau! Gato ${quantos} de ${total}`,
+        repetido: (quantos, total) => `Esse você já achou, ${quantos} de ${total}`
+      }
   const achados = new Set(ler())
   const completo = () => achados.size === nomes.length
   let relogio
@@ -95,8 +106,8 @@
       setTimeout(() => premio.showModal(), 650)
       return
     }
-    if (completo()) avisar('Miau! Os quatro já são seus')
-    else avisar(novo ? `Miau! Gato ${achados.size} de ${nomes.length}` : `Esse você já achou, ${achados.size} de ${nomes.length}`)
+    if (completo()) avisar(textos.todos)
+    else avisar(textos[novo ? 'novo' : 'repetido'](achados.size, nomes.length))
   }
 
   for (const lugar of lugares) {
@@ -104,7 +115,7 @@
     botao.type = 'button'
     botao.className = lugar.className
     botao.dataset.gato = lugar.dataset.gato
-    botao.setAttribute('aria-label', lugar.dataset.gato)
+    botao.setAttribute('aria-label', lugar.dataset.nome ?? lugar.dataset.gato)
     botao.append(...lugar.childNodes)
     botao.addEventListener('click', () => achar(botao))
     lugar.replaceWith(botao)

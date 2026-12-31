@@ -197,6 +197,7 @@ main,
 }
 
 .topo nav a,
+.idioma,
 .marca,
 .tema {
   display: inline-flex;
@@ -204,12 +205,20 @@ main,
   min-height: 2.75rem;
 }
 
-.topo nav a {
+.topo nav a,
+.idioma {
   text-decoration-color: transparent;
 }
 
-.topo nav a:hover {
+.topo nav a:hover,
+.idioma:hover {
   text-decoration-color: currentColor;
+}
+
+.idioma {
+  justify-content: center;
+  min-width: 2.75rem;
+  font-weight: 700;
 }
 
 .marca {
@@ -458,9 +467,13 @@ main,
 .l-2024 { --em: 2.4; --estica: 86.4%; }
 .l-vamos { --em: 2.7; --estica: 67.0%; }
 .l-conversar { --em: 3.5; --estica: 52.1%; }
+.l-since { --em: 2.4; --estica: 72.5%; }
+.l-lets { --em: 3; --estica: 106%; }
+.l-talk { --em: 3; --estica: 113.7%; }
 
 .abertura {
   --texto: var(--papel-claro);
+  --tras: var(--verde);
   --giro: -0.6deg;
   z-index: 2;
 }
@@ -508,6 +521,33 @@ main,
   font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
   line-height: 1.25;
   text-wrap: pretty;
+}
+
+.quem {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+.aberto {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem 0.55rem;
+  border: 0.3rem solid var(--recorte);
+  border-radius: 0.7rem 0.7rem 1.6rem 0.7rem;
+  background: var(--rosa);
+  box-shadow: 0 1px 2px var(--contato), -0.1rem 0.3rem 0.5rem var(--sombra);
+  color: var(--tinta);
+  font: 900 clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem) / 1 "Anybody", sans-serif;
+  font-stretch: 80%;
+  text-decoration: none;
+  transform: rotate(-2deg);
+  transition: transform 220ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.aberto:focus-visible {
+  outline-color: var(--papel-claro);
 }
 
 .botao {
@@ -563,7 +603,7 @@ main,
   --giro: 0.7deg;
 }
 
-.digimon .papel {
+.zum .papel {
   padding-top: clamp(3rem, 6vw, 5rem);
 }
 
@@ -662,7 +702,8 @@ main,
   padding: 0 0 clamp(2.5rem, 5vw, 4rem) 0;
 }
 
-.telas img {
+.telas img,
+.telas video {
   display: block;
   height: auto;
   background: var(--tinta);
@@ -674,6 +715,30 @@ main,
 
 .gatos .telas {
   padding-bottom: 0;
+}
+
+.pausa {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.pausa[hidden] {
+  display: none;
+}
+
+.pausa:hover {
+  text-decoration-thickness: 0.18em;
 }
 
 .telas::before,
@@ -964,6 +1029,11 @@ button.mascote {
   outline: 0.35rem solid var(--verso);
 }
 
+.zum .celular {
+  right: 6%;
+  width: 19%;
+}
+
 .ferramentas {
   padding-block: clamp(5rem, 11vw, 9rem) clamp(1.5rem, 3vw, 2.5rem);
   scroll-margin-top: 0;
@@ -1172,6 +1242,10 @@ button.mascote {
     transform: translateY(-0.35rem) rotate(calc(var(--torto) * -2)) scale(1.06);
   }
 
+  .aberto:hover {
+    transform: translateY(-0.2rem) rotate(2deg) scale(1.04);
+  }
+
   .marca:hover .conquista {
     transform: rotate(5deg) scale(1.15);
   }
@@ -1215,8 +1289,17 @@ button.mascote {
 }
 
 @media (max-width: 25.99rem) {
+  .topo {
+    gap: 0.5rem;
+  }
+
   .marca {
     position: relative;
+    font-size: 1.25rem;
+  }
+
+  .tema {
+    padding-inline: 0.75rem;
   }
 
   .conquista {
@@ -1234,9 +1317,26 @@ button.mascote {
   }
 }
 
+@media (max-width: 21.99rem) {
+  .topo nav {
+    display: none;
+  }
+
+  .idioma {
+    margin-left: auto;
+  }
+}
+
 @media (max-width: 39.99rem) {
   .abertura {
     --forca: 0.55;
+  }
+
+  .aberto {
+    margin-right: -2rem;
+    padding-inline: 0.75rem;
+    font-stretch: 68%;
+    white-space: nowrap;
   }
 
   .gatos .papel {
@@ -1399,6 +1499,7 @@ button.mascote {
 
   .cartaz,
   .abertura b,
+  .aberto,
   .adesivos li,
   .achados,
   .conquista,

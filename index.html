@@ -3,10 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Arthur Oliveira, desenvolvedor full-stack</title>
-  <meta name="description" content="Portfólio de Arthur Oliveira, desenvolvedor full-stack. Conheça a Digimon Database, o Gatos Corporativos e a ZUM! Soda.">
+  <title>Arthur Oliveira, desenvolvedor de sites interativos e 3D</title>
+  <meta name="description" content="Portfólio de Arthur Oliveira, desenvolvedor full-stack com foco em sites interativos, animação e 3D. Aberto a projetos de front-end.">
   <meta name="theme-color" content="#c3cadb">
   <link rel="canonical" href="https://mrgz.arthuroliveira.workers.dev/">
+  <link rel="alternate" hreflang="pt-BR" href="https://mrgz.arthuroliveira.workers.dev/">
+  <link rel="alternate" hreflang="en" href="https://mrgz.arthuroliveira.workers.dev/en/">
+  <link rel="alternate" hreflang="x-default" href="https://mrgz.arthuroliveira.workers.dev/en/">
   <meta property="og:url" content="https://mrgz.arthuroliveira.workers.dev/">
   <meta property="og:image" content="https://mrgz.arthuroliveira.workers.dev/assets/img/previa.jpg">
   <meta property="og:image:width" content="1200">
@@ -15,14 +18,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Arthur Oliveira, desenvolvedor full-stack">
-  <meta property="og:description" content="Uma enciclopédia de Digimon, uma empresa tocada por gatos e uma soda que não existe.">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Arthur Oliveira, desenvolvedor de sites interativos e 3D">
+  <meta property="og:description" content="Uma soda que não existe, uma enciclopédia de Digimon e uma empresa tocada por gatos.">
   <link rel="icon" href="/assets/img/icone.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/tema.js"></script>
   <script src="/assets/gatos.js" defer></script>
   <script src="/assets/adesivos.js" defer></script>
+  <script src="/assets/video.js" defer></script>
   <link rel="stylesheet" href="/assets/estilo.css">
 </head>
 <body>
@@ -36,6 +41,7 @@
       <a class="so-largo" href="#ferramentas">Ferramentas</a>
       <a href="#contato">Contato</a>
     </nav>
+    <a class="idioma" href="/en/" hreflang="en" lang="en">EN<span class="oculto">, English version</span></a>
     <button class="tema" type="button" hidden>Tema escuro</button>
   </header>
 
@@ -47,7 +53,10 @@
           <span class="linha l-oliveira" aria-hidden="true"><span><b>O</b><b>l</b><b>i</b><b>v</b><b>e</b><b>i</b><b>r</b><b>a</b></span></span>
         </h1>
         <div class="rodape-cartaz">
-          <p class="apresentacao">Sou desenvolvedor full-stack. Já publiquei uma enciclopédia de Digimon, uma empresa tocada por gatos e uma soda que não existe.</p>
+          <div class="quem">
+            <p class="apresentacao">Sou desenvolvedor full-stack com foco em sites interativos, animação e 3D. Desde 2024, também trabalho com ERP e ponto de venda.</p>
+            <a class="aberto" href="#contato">Aberto a projetos de front-end</a>
+          </div>
           <img class="seta" src="/assets/img/seta.svg" width="260" height="90" alt="">
           <a class="botao" href="#projetos">Ver os projetos</a>
         </div>
@@ -56,6 +65,28 @@
 
     <div id="projetos" class="projetos">
       <h2 class="oculto">Projetos</h2>
+
+      <article class="cartaz zum" aria-labelledby="zum-nome">
+        <div class="papel">
+          <div class="texto">
+            <h3 class="titulo" id="zum-nome" translate="no" aria-label="ZUM! Soda">
+              <span class="linha l-zum" aria-hidden="true"><span>Zum!</span></span>
+              <span class="linha l-soda" aria-hidden="true"><span>Soda</span></span>
+            </h3>
+            <p>O site de uma marca de refrigerante que não existe. A lata é em 3D e troca de sabor conforme você rola a página. No fim, dá para misturar duas frutas e criar a sua.</p>
+            <p class="feito">Feito com TypeScript, Three.js, GSAP e Vite.</p>
+            <div class="acoes">
+              <a class="botao" href="https://mrgzthefirst.github.io/zum-soda/" target="_blank" rel="noopener">Provar a ZUM!<span class="oculto"> (abre em outra aba)</span></a>
+              <a class="codigo" href="https://github.com/MRGztheFirst/zum-soda" target="_blank" rel="noopener">Código<span class="oculto"> da ZUM! Soda</span><span class="oculto"> (abre em outra aba)</span></a>
+            </div>
+          </div>
+          <div class="telas">
+            <video class="tela" data-video="/assets/video/zum" poster="/assets/img/zum-desktop.webp" width="1440" height="900" preload="none" muted loop playsinline aria-label="Página inicial da ZUM! Soda. A lata sorridente gira, abre e troca de sabor, da toranja para o limão e a laranja."></video>
+            <img class="celular" src="/assets/img/zum-celular.webp" width="480" height="1039" loading="lazy" alt="A mesma página no celular, com a lata verde de limão.">
+            <button class="codigo pausa" type="button" hidden>Pausar vídeo</button>
+          </div>
+        </div>
+      </article>
 
       <article class="cartaz digimon" aria-labelledby="digimon-nome">
         <div class="papel">
@@ -72,7 +103,7 @@
             </div>
           </div>
           <div class="telas">
-            <img class="tela" src="/assets/img/digimon-desktop.webp" width="1440" height="900" alt="Página inicial da Digimon Database, com busca por nome, Tailmon em destaque e linhas evolutivas.">
+            <img class="tela" src="/assets/img/digimon-desktop.webp" width="1440" height="900" loading="lazy" alt="Página inicial da Digimon Database, com busca por nome, Tailmon em destaque e linhas evolutivas.">
             <img class="celular" src="/assets/img/digimon-celular.webp" width="480" height="1039" loading="lazy" alt="A mesma página aberta no celular.">
           </div>
         </div>
@@ -96,27 +127,6 @@
           </div>
           <div class="telas">
             <img class="tela" src="/assets/img/gatos-desktop.webp" width="1440" height="900" loading="lazy" alt="Página inicial do Gatos Corporativos, com o gato Chairman Meow como funcionário do mês.">
-          </div>
-        </div>
-      </article>
-
-      <article class="cartaz zum" aria-labelledby="zum-nome">
-        <div class="papel">
-          <div class="texto">
-            <h3 class="titulo" id="zum-nome" translate="no" aria-label="ZUM! Soda">
-              <span class="linha l-zum" aria-hidden="true"><span>Zum!</span></span>
-              <span class="linha l-soda" aria-hidden="true"><span>Soda</span></span>
-            </h3>
-            <p>O site de uma marca de refrigerante que não existe. A lata é em 3D e troca de sabor conforme você rola a página. No fim, dá para misturar duas frutas e criar a sua.</p>
-            <p class="feito">Feito com TypeScript, Three.js, GSAP e Vite.</p>
-            <div class="acoes">
-              <a class="botao" href="https://mrgzthefirst.github.io/zum-soda/" target="_blank" rel="noopener">Provar a ZUM!<span class="oculto"> (abre em outra aba)</span></a>
-              <a class="codigo" href="https://github.com/MRGztheFirst/zum-soda" target="_blank" rel="noopener">Código<span class="oculto"> da ZUM! Soda</span><span class="oculto"> (abre em outra aba)</span></a>
-            </div>
-          </div>
-          <div class="telas">
-            <img class="tela" src="/assets/img/zum-desktop.webp" width="1440" height="900" loading="lazy" alt="Página inicial da ZUM! Soda, com uma lata vermelha sorridente na frente da palavra toranja.">
-            <img class="celular" src="/assets/img/zum-celular.webp" width="480" height="1039" loading="lazy" alt="A mesma página no celular, com a lata verde de limão.">
           </div>
         </div>
       </article>
@@ -159,6 +169,8 @@
               <li>React</li>
               <li>Next.js</li>
               <li>TypeScript</li>
+              <li>Three.js</li>
+              <li>GSAP</li>
               <li>SCSS</li>
               <li>Tailwind CSS</li>
             </ul>

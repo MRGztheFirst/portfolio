@@ -5,6 +5,9 @@
   const itens = [...parede.querySelectorAll('.adesivos li')]
   const lugar = new Map(itens.map((item) => [item, { x: 0, y: 0 }]))
   const passo = 24
+  const textos = document.documentElement.lang === 'en'
+    ? { colado: 'stuck down', mao: 'picked up', devolvido: 'put back', arrumados: 'Stickers tidied up' }
+    : { colado: 'colado', mao: 'na mão', devolvido: 'devolvido', arrumados: 'Adesivos arrumados' }
   let gesto = null
   let camada = 1
   let largura = innerWidth
@@ -141,14 +144,14 @@
       if (evento.key === 'Enter' || evento.key === ' ') {
         evento.preventDefault()
         if (evento.repeat) return
-        if (antes) return largar('colado')
+        if (antes) return largar(textos.colado)
         antes = { ...lugar.get(item) }
         botao.setAttribute('aria-pressed', 'true')
         levantar(item)
-        aviso.textContent = `${botao.textContent} na mão`
+        aviso.textContent = `${botao.textContent} ${textos.mao}`
       } else if (evento.key === 'Escape' && antes) {
         mover(item, antes.x, antes.y)
-        largar('devolvido')
+        largar(textos.devolvido)
       } else if (seta) {
         evento.preventDefault()
         if (!antes) return focar(indice + (seta[0] || seta[1]))
@@ -158,7 +161,7 @@
     })
 
     botao.addEventListener('blur', () => {
-      if (antes) largar('colado')
+      if (antes) largar(textos.colado)
     })
   })
 
@@ -184,7 +187,7 @@
 
   arrumar.addEventListener('click', () => {
     devolver()
-    aviso.textContent = 'Adesivos arrumados'
+    aviso.textContent = textos.arrumados
     focar(0)
   })
 
